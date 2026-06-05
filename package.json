@@ -1,0 +1,14 @@
+﻿{
+  "name": "stock-predictor",
+  "version": "1.0.0",
+  "description": "주식 가격 예측 프로그램",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "web": "node src/server.js",
+    "predict": "node src/index.js"
+  },
+  "keywords": ["stock", "prediction", "finance"],
+  "license": "MIT"
+}

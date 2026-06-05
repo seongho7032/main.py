@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Predictor - 주식 예측</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">&#9670;</span>
+        <h1>Stock Predictor</h1>
+      </div>
+      <p class="subtitle">기술적 분석 기반 주식 가격 예측</p>
+    </header>
+
+    <section class="search-section">
+      <form id="searchForm" class="search-form">
+        <div class="search-input-wrap">
+          <input type="text" id="symbolInput" placeholder="종목명 또는 코드 검색 (예: 테슬라, LG화학, 005930, AAPL)" autocomplete="off">
+          <ul id="suggestions" class="suggestions hidden"></ul>
+        </div>
+        <select id="predictDays">
+          <option value="5">5일 예측</option>
+          <option value="7">7일 예측</option>
+          <option value="14">14일 예측</option>
+          <option value="30">1개월 예측</option>
+          <option value="90">3개월 예측</option>
+          <option value="180">6개월 예측</option>
+          <option value="365">1년 예측</option>
+          <option value="730">2년 예측</option>
+          <option value="1095">3년 예측</option>
+        </select>
+        <button type="submit" id="searchBtn">분석</button>
+      </form>
+      <p class="search-hint">회사명, 종목코드 모두 검색 가능합니다. 한국 주식은 6자리 숫자만 입력해도 됩니다.</p>
+      <details class="quick-picks-wrap">
+        <summary>인기 종목 바로가기</summary>
+        <div class="quick-picks" id="quickPicks"></div>
+      </details>
+    </section>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>데이터를 분석하는 중...</p>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <main id="results" class="results hidden">
+      <section class="price-card">
+        <div class="price-info">
+          <h2 id="stockName">-</h2>
+          <span id="stockSymbol" class="symbol-badge">-</span>
+        </div>
+        <div class="price-main">
+          <span id="currentPrice" class="price">-</span>
+          <span id="priceChange" class="change">-</span>
+        </div>
+        <div id="recommendation" class="recommendation">-</div>
+        <p id="reason" class="reason-line">-</p>
+      </section>
+
+      <section class="chart-section">
+        <h3>가격 차트 &amp; 예측</h3>
+        <div class="chart-wrap">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </section>
+
+      <section class="indicators-grid">
+        <div class="indicator-card">
+          <h4>추세 분석</h4>
+          <div class="indicator-value" id="trendValue">-</div>
+          <div class="indicator-detail" id="trendDetail">-</div>
+        </div>
+        <div class="indicator-card">
+          <h4>RSI (14)</h4>
+          <div class="indicator-value" id="rsiValue">-</div>
+          <div class="indicator-detail" id="rsiDetail">-</div>
+          <div class="rsi-bar"><div id="rsiFill" class="rsi-fill"></div></div>
+        </div>
+        <div class="indicator-card">
+          <h4>MACD</h4>
+          <div class="indicator-value" id="macdValue">-</div>
+          <div class="indicator-detail" id="macdDetail">-</div>
+        </div>
+        <div class="indicator-card">
+          <h4>볼린저 밴드</h4>
+          <div class="indicator-detail" id="bbDetail">-</div>
+        </div>
+      </section>
+
+      <section class="predictions-section">
+        <h3>가격 예측 (선형 회귀)</h3>
+        <div class="predictions-meta">
+          <span>예측 오차(RMSE): <strong id="rmseValue">-</strong></span>
+          <span>종합 점수: <strong id="scoreValue">-</strong></span>
+        </div>
+        <div id="predictionsList" class="predictions-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>이 분석은 참고용이며, 실제 투자 결정의 근거로 사용하지 마세요.</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
